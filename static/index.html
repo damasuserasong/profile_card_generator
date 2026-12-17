@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile Card Generator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Profile Card Generator</h1>
+  <div class="layout">
+    <form id="profile-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" maxlength="60" autocomplete="name" aria-describedby="name-error">
+      <p class="error" id="name-error" role="alert"></p>
+      <div class="label-row">
+        <label for="bio">Bio</label>
+        <span class="muted" id="bio-count">0 / 280</span>
+      </div>
+      <textarea id="bio" name="bio" rows="4" maxlength="280" aria-describedby="bio-error"></textarea>
+      <p class="error" id="bio-error" role="alert"></p>
+      <div class="label-row">
+        <label for="image_url" id="image-label">Profile Image</label>
+        <div class="source-toggle" role="tablist" aria-label="Image source">
+          <button type="button" class="toggle-btn active" id="mode-url" role="tab" aria-selected="true" aria-controls="url-panel">Image URL</button>
+          <button type="button" class="toggle-btn" id="mode-upload" role="tab" aria-selected="false" aria-controls="upload-panel">Upload File</button>
+        </div>
+      </div>
+      <div id="url-panel" role="tabpanel" aria-labelledby="mode-url">
+        <input id="image_url" name="image_url" type="url" placeholder="https://..." aria-describedby="image_url-error">
+      </div>
+      <div id="upload-panel" role="tabpanel" aria-labelledby="mode-upload" hidden>
+        <div class="dropzone" id="dropzone" tabindex="0">
+          <input id="image_file" name="image_file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" class="sr-only" aria-describedby="image_url-error">
+          <div class="dropzone-prompt" id="dropzone-prompt">
+            <span class="dropzone-title">Click to choose an image or drag and drop</span>
+            <span class="muted">PNG, JPEG, GIF, or WebP up to 5 MB</span>
+          </div>
+          <div class="file-preview" id="file-preview" hidden>
+            <img id="file-preview-img" alt="Selected image preview">
+            <div class="file-preview-meta">
+              <span id="file-preview-name" class="file-name"></span>
+              <button type="button" id="remove-file" class="link-btn">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="error" id="image_url-error" role="alert"></p>
+      <button type="submit" id="create">Create card</button>
+      <p id="message" role="status"></p>
+    </form>
+    <section id="card-area" aria-live="polite"></section>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
